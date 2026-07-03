@@ -5,14 +5,22 @@ SELECT '=== Loading company_dim Table ===' AS info ;
 INSERT INTO company_dim (company_id, name)
 SELECT company_id, name 
 FROM read_csv('https://storage.googleapis.com/sql_de/company_dim.csv',
-    AUTO_DETECT=true);
+    delim=',',
+    header=true,
+    quote='"',
+    ignore_errors=true,
+    strict_mode=false,
+    max_line_size=5000000);
 
 SELECT '=== Loading skills_dim Table ===' AS info ;
 
 INSERT INTO skills_dim (skill_id, skills, type)
 SELECT skill_id, skills, type 
 FROM read_csv('https://storage.googleapis.com/sql_de/skills_dim.csv',
-    AUTO_DETECT=true);
+    AUTO_DETECT=true,
+    ignore_errors=true,
+    strict_mode=false,
+    max_line_size=5000000);
 
 SELECT '=== Loading job_postings_fact Table ===' AS info ;
 
@@ -28,14 +36,22 @@ SELECT
     job_posted_date, job_no_degree_mention, job_health_insurance,
     job_country, salary_rate, salary_year_avg, salary_hour_avg
 FROM read_csv('https://storage.googleapis.com/sql_de/job_postings_fact.csv',
-    AUTO_DETECT=true);
+    delim=',',
+    header=true,
+    quote='"',
+    ignore_errors=true,
+    strict_mode=false,
+    max_line_size=5000000);
 
 SELECT '=== Loading skills_job_dim Table ===' AS info ;
 
 INSERT INTO skills_job_dim (skill_id, job_id)
 SELECT skill_id, job_id 
 FROM read_csv('https://storage.googleapis.com/sql_de/skills_job_dim.csv',
-    AUTO_DETECT=true);
+    AUTO_DETECT=true,
+    ignore_errors=true,
+    strict_mode=false,
+    max_line_size=5000000);
 
 SELECT 'company_dim' AS table_name, COUNT (*) AS record_count FROM company_dim
 UNION ALL 
